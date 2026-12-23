@@ -20,6 +20,17 @@
   <script defer src="reading.js?v=41"></script>
   <script defer src="teams.js?v=33"></script>
   <script defer src="journey.js?v=36"></script>
+  <style>
+    #companies-h{
+      width:var(--bound);margin:0 auto clamp(28px,3vw,54px);
+      color:#f5ffff;text-align:center;font-size:clamp(2rem,4.75vw,5.25rem);
+      line-height:1.07;font-weight:400;letter-spacing:-.059em;
+    }
+    #companies-h span{color:var(--aqua)}
+    @media(max-width:700px){
+      #companies-h{font-size:clamp(1.6rem,7.65vw,3rem);line-height:1.09}
+    }
+  </style>
 </head>
 <body>
   <noscript><p class="offline-note">Для замены данных включите JavaScript. <a href="example/sever.txt" download="sever.txt">Скачать пример договора</a></p></noscript>
@@ -165,6 +176,7 @@
             </clipPath>
           </defs>
         </svg>
+        <h2 class="headline" id="companies-h"><span>4 команды</span> уже используют testudosafe</h2>
         <nav class="identities" aria-label="Отзывы по компаниям">
           <a class="wordmark layerdock" href="#review-mikhail" aria-label="Читать отзыв сотрудника layerdock"><svg viewBox="0 0 54 56" aria-hidden="true"><use href="#brand-layerdock"/></svg><span lang="en">layerdock</span></a>
           <a class="wordmark arch" href="#review-kira" aria-label="Читать отзыв сотрудника ARCH 17"><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#brand-arch"/></svg><span lang="en">ARCH<sup>17</sup></span></a>

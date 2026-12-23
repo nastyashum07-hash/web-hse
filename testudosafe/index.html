@@ -20,6 +20,7 @@
   <script defer src="reading.js?v=41"></script>
   <script defer src="teams.js?v=33"></script>
   <script defer src="journey.js?v=36"></script>
+  <script defer src="analytics.js" data-counter=""></script>
   <style>
     #companies-h{
       width:var(--bound);margin:0 auto clamp(28px,3vw,54px);
@@ -386,12 +387,12 @@
             <h2 class="headline" id="feedback-h">Связаться с нами</h2>
             <p>Ответим на вопросы о сервисе и тарифах.</p>
           </div>
-          <form id="contact-form" method="post" action="https://testudosafe.nastyashum07.chatgpt.site/api/feedback">
+          <form class="ym-hide-content" id="contact-form" method="post" action="https://testudosafe.nastyashum07.chatgpt.site/api/feedback">
             <div class="contact-fields">
-              <label>Имя<input name="name" autocomplete="name" required maxlength="80"></label>
-              <label>Электронная почта<input name="email" autocomplete="email" type="email" required maxlength="254"></label>
+              <label>Имя<input class="ym-disable-keys" name="name" autocomplete="name" required maxlength="80"></label>
+              <label>Электронная почта<input class="ym-disable-keys" name="email" autocomplete="email" type="email" required maxlength="254"></label>
             </div>
-            <label>Ваш вопрос<textarea name="message" rows="3" maxlength="2000" required></textarea></label>
+            <label>Ваш вопрос<textarea class="ym-disable-keys" name="message" rows="3" maxlength="2000" required></textarea></label>
             <button type="submit">отправить</button>
           </form>
         </div>
@@ -427,12 +428,12 @@
   <footer id="contacts">
     <div class="word" aria-label="testudosafe"><span aria-hidden="true">testudosafe</span></div>
     <nav class="socials" aria-label="Социальные сети">
-      <a href="https://vk.ru/club243183687" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте" title="ВКонтакте">
+      <a href="https://vk.ru/club243183687?utm_source=testudosafe&amp;utm_medium=referral&amp;utm_campaign=module2&amp;utm_content=vk_footer" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте" title="ВКонтакте">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path fill-rule="evenodd" d="M0 11.52C0 6.1 0 3.38 1.69 1.69S6.1 0 11.52 0h.96C17.9 0 20.62 0 22.31 1.69S24 6.1 24 11.52v.96c0 5.42 0 8.14-1.69 9.83S17.9 24 12.48 24h-.96c-5.42 0-8.14 0-9.83-1.69S0 17.9 0 12.48zM12.77 17.29C6.62 17.29 3.1 13.07 2.95 6.05h3.08c.1 5.15 2.38 7.33 4.18 7.78V6.05h2.9v4.44c1.78-.19 3.65-2.21 4.28-4.44h2.9a8.58 8.58 0 0 1-3.98 5.59 8.88 8.88 0 0 1 4.66 5.65h-3.19c-.68-2.13-2.38-3.78-4.67-4.01v4.01z"/>
         </svg>
       </a>
-      <a href="https://dzen.ru/id/6ae12286e0d1375c19f1cdd9" target="_blank" rel="noopener noreferrer" aria-label="Дзен" title="Дзен">
+      <a href="https://dzen.ru/id/6ae12286e0d1375c19f1cdd9?utm_source=testudosafe&amp;utm_medium=referral&amp;utm_campaign=module2&amp;utm_content=dzen_footer" target="_blank" rel="noopener noreferrer" aria-label="Дзен" title="Дзен">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M11.59 0C6.8 0 3.98.14 2.05 2.07S0 6.83 0 11.59c9.23-.29 11.3-2.36 11.59-11.59ZM24 11.59c0-4.76-.12-7.59-2.05-9.52S17.2 0 12.41 0c.29 9.23 2.36 11.3 11.59 11.59ZM12.41 24c4.79 0 7.61-.14 9.54-2.07S24 17.17 24 12.41c-9.23.29-11.3 2.36-11.59 11.59ZM0 12.41c0 4.76.12 7.59 2.05 9.52S6.8 24 11.59 24C11.3 14.77 9.23 12.7 0 12.41Z"/>
         </svg>
@@ -497,7 +498,7 @@
     <div class="limits"><span>2</span><span>50</span></div>
     <div class="total"><output for="seats" id="team-total">4 900 ₽</output> в месяц</div>
     <p>490 ₽ за сотрудника. Это предварительный расчёт без оформления подписки.</p>
-    <a class="plan-action" href="https://vk.ru/club243183687" target="_blank" rel="noopener noreferrer">обсудить в ВК ↗</a>
+    <a class="plan-action" href="https://vk.ru/club243183687?utm_source=testudosafe&amp;utm_medium=referral&amp;utm_campaign=module2&amp;utm_content=vk_team" target="_blank" rel="noopener noreferrer">обсудить в ВК ↗</a>
   </dialog>
   <dialog id="business-talk" aria-labelledby="business-h">
     <button class="close" type="button" data-close aria-label="Закрыть"></button>
@@ -532,7 +533,7 @@
     <ol class="guide"><li><span>01 / ДОКУМЕНТ</span>testudosafe обрабатывает текст в браузере. Файл остаётся на вашем устройстве.</li><li><span>02 / МЕТАДАННЫЕ</span>В копию попадает только текст. Имя файла, автор и другие свойства остаются в оригинале.</li><li><span>03 / ЛИЧНЫЕ ДАННЫЕ</span>Вместо телефонов, адресов почты и реквизитов в копии появляются нейтральные метки.</li><li><span>04 / КОМПАНИИ</span>Во всём документе одно и то же название получает одну и ту же замену. Например, ООО «Север» становится «Компанией А».</li><li><span>05 / УСЛОВИЯ</span>Если вы спрашиваете о сроке, testudosafe скрывает сумму. Если о цене, скрывает срок.</li><li><span>06 / ОРИГИНАЛ</span>Вы получаете отдельную текстовую копию для ИИ. Исходный документ остаётся без изменений.</li></ol>
     <button id="example" class="dark">попробовать на примере</button>
   </dialog>
-  <dialog id="input-dialog" aria-labelledby="input-title">
+  <dialog class="ym-hide-content" id="input-dialog" aria-labelledby="input-title">
     <button class="close" type="button" data-close aria-label="Закрыть"></button>
     <h2 id="input-title">Подготовка документа</h2>
     <form id="form" autocomplete="off">
@@ -547,7 +548,7 @@
           <button type="button" id="browse">открыть .txt</button>
           <input type="file" id="upload" accept=".txt,text/plain" hidden>
         </div>
-        <textarea id="draft" rows="5" spellcheck="false" maxlength="16000" autocomplete="off" placeholder="Вставьте текст документа или презентации"></textarea>
+        <textarea class="ym-disable-keys" id="draft" rows="5" spellcheck="false" maxlength="16000" autocomplete="off" placeholder="Вставьте текст документа или презентации"></textarea>
       </div>
       <fieldset class="query">
         <legend>Вопрос к документу</legend>
@@ -557,7 +558,7 @@
           <button type="button" data-q="risk" aria-pressed="false">Оценить риски</button>
         </div>
         <label class="sr" for="ask-text">Свой вопрос</label>
-        <textarea id="ask-text" rows="2" class="query-field" maxlength="500" autocomplete="off" spellcheck="false" enterkeyhint="send" placeholder="Или напишите свой вопрос" aria-describedby="error"></textarea>
+        <textarea id="ask-text" rows="2" class="query-field ym-disable-keys" maxlength="500" autocomplete="off" spellcheck="false" enterkeyhint="send" placeholder="Или напишите свой вопрос" aria-describedby="error"></textarea>
       </fieldset>
       <p class="note">Ответ и копия готовятся в браузере. Документ и вопрос остаются на устройстве.</p>
       <p id="error" role="alert"></p>
@@ -566,13 +567,13 @@
     </form>
   </dialog>
 
-  <dialog id="result" aria-labelledby="result-title">
+  <dialog class="ym-hide-content" id="result" aria-labelledby="result-title">
     <button class="close" type="button" data-close aria-label="Закрыть"></button>
     <h2 id="result-title">Ответ и копия</h2>
     <form id="follow-form" autocomplete="off">
       <label for="follow-up" class="sr">Вопрос к документу</label>
       <div class="follow-line">
-        <textarea class="query-field" id="follow-up" autocomplete="off" rows="1" maxlength="500" spellcheck="false" enterkeyhint="send" placeholder="Задайте другой вопрос"></textarea>
+        <textarea class="query-field ym-disable-keys" id="follow-up" autocomplete="off" rows="1" maxlength="500" spellcheck="false" enterkeyhint="send" placeholder="Задайте другой вопрос"></textarea>
         <button id="send-question" type="submit" title="Получить ответ" aria-label="Получить ответ">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
         </button>

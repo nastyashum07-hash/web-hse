@@ -1,0 +1,396 @@
+/* The surface ends at the hero's actual bottom, including during editing.
+   The light extends across the boundary, behind the next two sections. */
+main {
+  --descent:clamp(150px,26svh,310px);
+  --abyss:#001c2d;
+  isolation:isolate;
+  background:var(--abyss);
+}
+.plunge {position:relative}
+#page {background:none}
+#reading {padding-top:calc(var(--descent) + clamp(36px,9svh,138px))}
+#ocean {
+  position:absolute;inset:0;z-index:-1;
+  pointer-events:none;user-select:none;
+  background:linear-gradient(#348ea9,#43b2c2 82%,#36aabc);
+}
+.surface {
+  position:absolute;inset:0;
+  background:var(--bg) url('assets/water.svg') center/100% 100% no-repeat;
+  mask-image:linear-gradient(black 74%,#000d 92%,transparent);
+}
+.current {
+  position:absolute;top:calc(100% - var(--descent));left:0;right:0;
+  height:calc(var(--descent) * 2 + clamp(730px,135svh,1560px));
+  overflow:clip;
+  background:linear-gradient(
+    #53b9ca, #3fafc0 var(--descent),
+    #168eaa calc(var(--descent) * 1.32),
+    #046581 calc(var(--descent) * 1.65),
+    #004762 calc(var(--descent) * 2.15),
+    #00334d 55%,var(--abyss) 100%);
+  mask-image:linear-gradient(transparent,#000 var(--descent),#000 80%,transparent);
+}
+.sun,.shafts,.ripples,.silt {position:absolute;mix-blend-mode:screen}
+.sun {
+  inset:0 -8% auto;height:80%;
+  background:
+    radial-gradient(ellipse 22% 11% at 62% 23%,#c4ffffc4,#4ad4e368 52%,transparent),
+    radial-gradient(ellipse 51% 32% at 58% 19%,#54e7fd9c,#11bfc94a 55%,transparent);
+  mask-image:linear-gradient(transparent,#000 19%);
+}
+.shafts,.ripples {inset:auto -10%;top:var(--descent)}
+.shafts {height:82%;transform-origin:64% 10%}
+.ripples {top:calc(var(--descent) * .58);height:calc(var(--descent) * 1.48)}
+.shafts::before,.shafts::after,.ripples::before,.ripples::after {
+  content:'';position:absolute;inset:0;
+  background:center/100% 100% no-repeat;
+  transform-origin:64% 10%;
+}
+.shafts::before,.shafts::after {background-image:url('assets/shafts.webp')}
+.ripples::before,.ripples::after {background-image:url('assets/ripples.webp');transform-origin:64% 45%}
+.ripples::before {animation:shimmer 12s ease-in-out infinite alternate}
+.ripples::after {opacity:.45;animation:glints 9s ease-in-out infinite alternate}
+.shafts::before {animation:refract 14s ease-in-out infinite alternate}
+.shafts::after {opacity:.48;animation:scatter 11s ease-in-out infinite alternate}
+.silt {
+  inset:5% -8% 0;
+  background:url('assets/silt.svg') 50% 0/780px 830px repeat;
+  opacity:.65;
+  mask-image:linear-gradient(transparent,#000 25%,#0008 60%,transparent 95%);
+  animation:drift 22s ease-in-out infinite alternate;
+}
+@keyframes shimmer {
+  from {transform:translate(-1.7%,1%) scale(1.05,1.04)}
+  to {transform:translate(1.4%,0) scale(.98,.93) skewX(5deg);opacity:.74}
+}
+@keyframes glints {
+  from {transform:translate(2%,2%) scale(.98,1.13) skewX(-6deg)}
+  to {transform:translate(-3%,-1%) scale(1.16,.96);opacity:.19}
+}
+@keyframes refract {
+  from {transform:skewX(-3deg) scaleX(.97)}
+  to {transform:skewX(3deg) scaleX(1.09);opacity:.78}
+}
+@keyframes scatter {
+  from {transform:skewX(6deg) scaleX(1.08)}
+  to {transform:skewX(-5deg) scaleX(.92);opacity:.21}
+}
+@keyframes drift {to {transform:translate(2%,-5%)}}
+#ocean.asleep *,#ocean.asleep *::before,#ocean.asleep *::after,
+#ocean.shallow .shafts::before,#ocean.shallow .shafts::after,#ocean.shallow .silt {animation-play-state:paused}
+/* More absorption below the surface, where the menu enters the light. */
+.current::after {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(transparent var(--descent),#001e3133 34%,#001e3166 64%,transparent);
+  pointer-events:none;
+}
+.shell::after {
+  content:'';position:absolute;inset:1%;pointer-events:none;
+  mix-blend-mode:screen;border-radius:50%;
+  background:radial-gradient(ellipse 46% 44% at var(--light-x,34%) var(--light-y,15%),#cfffff99,#41ecff47 41%,transparent);
+  animation:reflections 7s ease-in-out infinite alternate;
+}
+@keyframes reflections {
+  from {opacity:.5;transform:translateX(-4%)}
+  to {opacity:.95;transform:translateX(4%)}
+}
+.page.away .shell::after {animation-play-state:paused}
+/* Leave the whole dive clear. The links appear only at the viewport edge.
+   A feathered veil keeps passing content from colliding with the links. */
+#reading #dock {
+  --nav-ink:#f2ffff;
+  --nav-veil:rgba(0,29,46,.83);
+  color:var(--nav-ink);
+  opacity:var(--glass,1);
+  isolation:isolate;
+}
+#reading #dock.daylight {
+  --nav-ink:var(--ink);
+  --nav-veil:rgba(232,249,249,.82);
+}
+#dock::before {
+  content:"";position:absolute;inset:0 0 -38% 0;
+  z-index:-1;pointer-events:none;
+  background:var(--nav-veil);
+  -webkit-backdrop-filter:blur(13px);
+  backdrop-filter:blur(13px);
+  -webkit-mask-image:linear-gradient(#000 0%,#000 43%,#000e 56%,#0008 72%,#0002 89%,transparent);
+  mask-image:linear-gradient(#000 0%,#000 43%,#000e 56%,#0008 72%,#0002 89%,transparent);
+  opacity:var(--veil,0);
+}
+#reading #dock.waiting {pointer-events:none}
+#reading #dock:has(:focus-visible) {opacity:1;pointer-events:auto}
+@media(scripting:none) {#reading #dock{position:relative}}
+@media(max-width:880px) {
+  .surface {background-size:155% 100%}
+  .ripples,.shafts {left:-48%;right:-28%}
+  .sun {left:-30%;right:-14%}
+}
+@media(max-width:600px) {
+  main {--descent:clamp(136px,21svh,215px)}
+  .surface {background-size:226% 100%}
+  .ripples,.shafts {left:-98%;right:-60%}
+}
+
+/* Light below the surface. All new optical layers start at the bottom of
+   the hero, even when the local editor changes its height. */
+.current::before {
+  content:'';position:absolute;inset:var(--descent) 0 0;
+  background:linear-gradient(transparent,#00364e 25%,#00182b 65%,#001c2d);
+  opacity:var(--absorption,.54);
+}
+#ocean.shallow .plankton i {animation-play-state:paused}
+.current .plankton {
+  position:absolute;inset:var(--descent) 0 0;pointer-events:none;
+  mask-image:linear-gradient(transparent,#000 12%,#0009 49%,transparent 77%);
+}
+.plankton i {
+  position:absolute;display:block;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 29% 23%,#e3ffff 4%,#b5ffff9c 11%,#b5ffff1c 30%,#00385624 56%,#aaffff5e 67%,transparent 72%);
+  box-shadow:inset 0 1px 1px #bfffff82,0 0 5px #62efff33;
+  animation:float-up 12s ease-in-out infinite alternate;
+}
+@keyframes float-up {
+  from {transform:translate3d(-7px,2svh,0)}
+  to {transform:translate3d(9px,-6svh,0)}
+}
+.meter.reading .digit::after {
+  background:
+    radial-gradient(ellipse 78% 58% at var(--glint,24%) -6%,#beffff3d,transparent),
+    linear-gradient(146deg,#cff8ff29 2%,#9ed9ed08 33%,transparent 34%,transparent 57%,#bdf6ff0a 57.3%,transparent 80%);
+}
+.meter.reading .digit polygon {transition:none}
+.meter.reading .digit .led {filter:drop-shadow(0 0 2px #44edfb) drop-shadow(0 0 8px #05dbeaaf)}
+.meter.waiting .digit polygon:not(.dash) {filter:none;opacity:.105;fill:#63cee8}
+.meter.waiting .digit .dash {fill:#b6fffd;opacity:1;filter:drop-shadow(0 0 2px #44edfb) drop-shadow(0 0 8px #05dbeaaf)}
+@media(max-width:700px) {
+  #reading {padding-top:calc(var(--descent) + 6svh)}
+}
+
+/* The return to daylight shares the dive's light maps. The ends blend
+   into the adjacent backgrounds even when scrolling or motion is off. */
+#inside {
+  --shallows:#baebee;
+  --rise-gap:clamp(156px,28svh,350px);
+  --overlap:clamp(100px,12vw,230px);
+  margin-top:var(--rise-gap);position:relative;
+  background:linear-gradient(var(--shallows) 8px,#d8f2f4 24%,#e1f6f7 75%,#e1f7f8);
+}
+.ascent {
+  position:absolute;z-index:-1;inset:auto 0 calc(100% - 8px);
+  height:calc(var(--rise-gap) + var(--overlap) + 8px);pointer-events:none;
+  isolation:isolate;overflow:clip;
+  background:linear-gradient(var(--abyss),#002d42 21%,#034d66 39%,#15788c 56%,
+    #43abb9 72%,#88d6df 87%,var(--shallows));
+  mask-image:linear-gradient(transparent,#000 19%);
+}
+.ascent .daylight {
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 57% 29% at 41% 69%,#dbffffb0,#6deae957 49%,transparent),
+    linear-gradient(var(--abyss),#074961 18%,#13798c 35%,#3ea9bb 49%,
+      #70d1d9 65%,#a4e2e7 83%,var(--shallows));
+  opacity:var(--rise,.55);
+}
+.ascent .shafts {
+  inset:auto -22% 0;height:130%;
+  transform-origin:50% 50%;
+  transform:translate3d(0,calc(7% - 16% * var(--rise,.55)),0)
+    scale(-1,-1) skewX(calc(12deg * var(--rise,.55) - 5deg));
+  opacity:calc(.42 + .51 * var(--rise,.55));
+}
+.ascent .ripples {
+  inset:auto -24% 0;height:74%;transform-origin:50% 48%;
+  transform:translate3d(calc(3% - 6% * var(--rise,.55)),calc(12% - 23% * var(--rise,.55)),0)
+    scale(calc(-.91 - .27 * var(--rise,.55)),calc(.88 + .27 * var(--rise,.55)));
+  opacity:calc(.22 + .59 * var(--rise,.55));
+}
+.ascent .silt {inset:0 -6%;opacity:.68}
+.ascent .shafts,.ascent .ripples {mask-image:linear-gradient(transparent,#000 26%,#000 72%,transparent 97%)}
+.ascent::after {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(transparent 76%,var(--shallows) 97%);
+}
+.ascent.asleep *,.ascent.asleep *::before,.ascent.asleep *::after {animation-play-state:paused}
+#inside::before {
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 65% 56% at 36% 0%,#fff9,transparent);
+  mask-image:linear-gradient(transparent,#000 15%);
+  opacity:var(--day,.7);
+}
+#questions {background:linear-gradient(#f3fbfb,var(--whitepaper) 22%)}
+#try::before {
+  content:'';position:absolute;inset:0 0 auto;pointer-events:none;
+  height:clamp(105px,15vw,290px);
+  background:linear-gradient(var(--whitepaper),#f7faf8d6 20%,#f7faf843 72%,transparent);
+  transform-origin:50% 0;transform:scaleY(calc(1.28 - .51 * var(--swell,1)));
+}
+@media(max-width:700px) {
+  #inside {--overlap:78px;--rise-gap:clamp(135px,26svh,225px)}
+  .ascent .shafts,.ascent .ripples {left:-57%;right:-86%}
+  #try::before {height:84px}
+}
+
+/* Each drawing stays at its native aspect ratio in its own plane. The
+   additional scroll length belongs to the section, never the viewport. */
+#inside {--stage-height:calc(100svh - var(--nav-h));--track:174svh}
+#inside::after {content:"";display:block;height:var(--track)}
+.cutaway {
+  position:sticky;top:var(--nav-h);height:var(--stage-height);
+  container-type:size;overflow:clip;isolation:isolate;
+  --lift-base:22%;--lift-board:0%;--lift-shield:-22%;--yaw:-25deg;--tilt:58deg;
+}
+#inside-h {
+  position:absolute;top:11%;left:min(4.3vw,var(--rail));z-index:2;
+  font-size:clamp(2rem,min(4.45cqw,8.6cqh),6.8rem);line-height:.98;
+}
+.phase-info {
+  width:18.7%;max-width:28em;position:absolute;left:min(4.3vw,var(--rail));top:57%;
+  z-index:2;line-height:1.32;color:#103a4a;
+}
+.phase-progress {
+  font-size:clamp(.83rem,1.13cqw,1.42rem);display:flex;gap:1em;
+  align-items:center;max-width:15.5em;margin:0 0 1.3em;color:#345f6d;
+}
+.phase-progress span {color:#004b5e}
+.phase-progress i {height:2px;flex:1;background:#43869236;position:relative}
+.phase-progress i::after {
+  content:"";position:absolute;inset:0;background:#007987;
+  transform:scaleX(var(--travel,.12));transform-origin:left;
+}
+.phase-notes p {
+  font:400 clamp(1rem,min(1.39cqw,2.8cqh),1.94rem)/1.31 var(--display);
+  letter-spacing:-.027em;animation:open-stage .46s var(--turn) both;text-wrap:pretty;
+}
+@keyframes open-stage {from {opacity:0;transform:translateY(9px)}}
+.stack {
+  position:absolute;top:50%;left:53%;transform:translate(-50%,-50%);
+  width:min(64cqw,119cqh);height:min(100cqh,66cqw);pointer-events:none;
+}
+.stack::before {
+  content:"";position:absolute;inset:-4% -7%;
+  background:radial-gradient(ellipse 50% 52% at 50% 50%,#78cfd984,#86cedb38 63%,transparent);
+}
+.blueprint {
+  position:absolute;inset:-8% -14%;
+  background:radial-gradient(#32758899 .86px,transparent 1px) center/clamp(13px,1.26vw,26px) clamp(13px,1.26vw,26px);
+  mask-image:radial-gradient(ellipse,#000 18%,#0008 48%,transparent 71%);
+}
+.blueprint::after,.stack::after {
+  content:'';position:absolute;inset:12% 48.6% 15%;border-inline:1px dashed #215e7747;
+  mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);
+}
+.stack::after {inset:19% 8% 18%;z-index:-1}
+.shell-level {position:absolute;inset:0;display:grid;place-items:center}
+.chassis {transform:translate3d(0,var(--lift-base),0)}
+.board {transform:translate3d(0,var(--lift-board),0)}
+.shield {transform:translate3d(0,var(--lift-shield),0)}
+.plane {
+  width:100%;aspect-ratio:280/222;
+  transform:rotateX(var(--tilt)) rotate(var(--yaw));position:relative;
+  opacity:.45;transition:opacity .54s ease;
+}
+.plane img,.plane svg {position:absolute;inset:0;display:block;width:100%;height:100%}
+.plane img {filter:drop-shadow(0 12px 8px #123f5a4a)}
+.board .plane {opacity:.42}
+.shield .plane {opacity:.62}
+#inside[data-layer="0"] .chassis .plane,
+#inside[data-layer="1"] .board .plane,
+#inside[data-layer="2"] .shield .plane {opacity:1}
+#inside[data-layer="2"] .chassis .plane {opacity:.31}
+.plane svg {
+  fill:none;stroke:#beffff;stroke-width:1;opacity:0;
+  filter:drop-shadow(0 0 1px cyan) drop-shadow(0 0 3px #00dce1);
+  transition:opacity .32s;
+}
+#inside[data-layer="0"] .scan,#inside[data-layer="1"] .pulse,
+#inside[data-layer="2"] .sealed {opacity:1}
+#inside[data-layer="0"] .scan path {animation:scan-line 2.6s ease-in-out infinite}
+@keyframes scan-line {
+  0%,10% {opacity:0;transform:translateY(-14px)}
+  24%,70% {opacity:1}
+  87%,100% {opacity:0;transform:translateY(14px)}
+}
+#inside[data-layer="1"] .pulse path {stroke-dasharray:14 144;animation:transmit 1.9s linear infinite}
+#inside[data-layer="1"] .pulse path+path {animation-delay:-.85s}
+@keyframes transmit {to{stroke-dashoffset:-158}}
+.sealed path+path {stroke:white;stroke-dasharray:46}
+#inside[data-layer="2"] .sealed path+path {animation:draw-tick .58s .09s var(--turn) both}
+@keyframes draw-tick {from {stroke-dashoffset:46}}
+#inside.inactive .plane svg path {animation-play-state:paused}
+.phase-switch {
+  position:absolute;right:var(--rail);top:50%;width:12.6%;
+  transform:translateY(-50%);height:min(100cqh,66cqw);opacity:var(--leaders,1);
+}
+.phase-switch button {
+  display:flex;align-items:center;position:absolute;top:50%;right:0;
+  height:clamp(44px,6.3cqh,82px);width:100%;gap:.68em;justify-content:flex-end;
+  color:#42646e;font-size:clamp(.9rem,1.41cqw,2.26rem);
+  letter-spacing:-.05em;transition:color .25s;
+  transform:translateY(-50%);white-space:nowrap;
+}
+.phase-switch button[data-phase="0"] {top:calc(50% + var(--lift-base))}
+.phase-switch button[data-phase="1"] {top:calc(50% + var(--lift-board))}
+.phase-switch button[data-phase="2"] {top:calc(50% + var(--lift-shield))}
+.phase-switch button::before {
+  content:'';height:1px;flex:1;margin-left:calc(-1 * clamp(40px,4vw,90px));
+  background:currentColor;opacity:.46;
+}
+.phase-switch button span {position:relative;font-size:.68em;letter-spacing:-.02em}
+.phase-switch button span::before {
+  content:"";position:absolute;top:50%;right:calc(100% + 1em);
+  width:.62em;aspect-ratio:1;transform:translate(50%,-50%);border-radius:50%;
+  border:1px solid currentColor;background:#daf8fb;transition:background .3s,box-shadow .3s;
+}
+.phase-switch button:is(:hover,[aria-pressed=true]) {color:#002b3c}
+.phase-switch button[aria-pressed=true] {text-shadow:0 0 .02em currentColor}
+.phase-switch button[aria-pressed=true] span::before {
+  background:#b9ffff;box-shadow:0 0 0 .27em #0a929d3d,0 0 1em #25f6ff,inset 0 0 0 .16em #037d8d;
+}
+.phase-switch button[aria-pressed=true]::before {opacity:1;background:linear-gradient(to right,transparent,#006a7d 52%,#00b0b5)}
+@media (min-aspect-ratio:2/1) {
+  .phase-switch {width:calc(42% - 48cqh)}
+  .phase-info {width:23%;top:49%}
+  #inside-h {top:7%}
+}
+@media (max-aspect-ratio:6/5), (max-width:800px) and (orientation:portrait) {
+  .cutaway {height:calc(100dvh - var(--nav-h));display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto}
+  #inside-h {position:static;text-align:center;margin-top:clamp(13px,4cqh,48px);font-size:clamp(1.8rem,min(9.4cqw,7cqh),5rem)}
+  #inside-h br {display:none}
+  .stack {position:relative;inset:auto;transform:none;justify-self:center;align-self:center;
+    width:min(107cqw,100cqh);height:min(100%,119cqw);display:grid;container-type:size}
+  .plane {width:min(100cqw,110cqh)}
+  .phase-switch,.phase-info {position:static;transform:none;width:min(89%,590px);justify-self:center;max-width:none}
+  .phase-switch {height:auto;opacity:1;display:flex;gap:clamp(8px,3cqw,24px)}
+  .phase-switch button {
+    position:relative;inset:auto!important;transform:none;justify-content:center;gap:.46em;
+    height:clamp(44px,6.7cqh,64px);font-size:clamp(.8rem,3.68cqw,1.3rem);
+    border-top:1px solid #65858b6e;flex:1;
+  }
+  .phase-switch button[aria-pressed=true] {border-top-color:#006475;box-shadow:inset 0 1px #006475}
+  .phase-switch button::before,.phase-switch button span::before,.phase-progress {display:none}
+  .phase-info {padding:1cqh 0 max(2.4cqh,env(safe-area-inset-bottom));}
+  .phase-notes {min-height:5.28em;font-size:clamp(.97rem,4.2cqw,1.34rem)}
+  .phase-notes p {font-size:inherit}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #inside-h {font-size:min(4.5cqw,8cqh);top:7%}
+  .phase-info {top:35%;width:21%}
+  .phase-progress {margin-bottom:.65em;font-size:.78rem}
+  .phase-notes p {font-size:clamp(.8rem,3.99cqh,.97rem)}
+  .phase-switch button {font-size:clamp(.73rem,1.98cqw,.97rem)}
+}
+@media(max-height:425px) and (orientation:landscape) {
+  #inside-h {font-size:clamp(1.3rem,6.9cqh,1.7rem)}
+  .phase-progress {display:none}
+  .phase-info {top:32%}
+  .phase-notes p {font-size:clamp(.76rem,1.7cqw,.92rem)}
+}
+@media(max-width:360px) {
+  .phase-switch button span {display:none}
+  .phase-notes {min-height:5.5em}
+}
+@media(prefers-reduced-motion:reduce) {
+  .plane .scan {display:none}
+}

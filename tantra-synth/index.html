@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f40018">
+  <meta name="description" content="Tantra Synth — интерактивная мандала. Два голоса, пентатонический секвенсор и бесконечная четырёхминутная композиция.">
+  <title>Tantra Synth</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css?v=eye-merge3">
+  <link rel="stylesheet" href="./entry.css?v=eye-merge3">
+  <script defer src="./config.js"></script>
+  <script defer src="./audio-engine.js"></script>
+  <script defer src="./composition.js"></script>
+  <script defer src="./sequencer.js"></script>
+  <script defer src="./interface.js"></script>
+  <script defer src="./response.js"></script>
+  <script defer src="./story.js"></script>
+  <script defer src="./solar-clock.js?v=sky2"></script>
+  <script defer src="./sunset.js?v=solar-demo1"></script>
+  <script defer src="./app.js?v=solar-demo1"></script>
+  <script defer src="./entry.js?v=eye-merge3"></script>
+</head>
+<body class="entry-pending">
+  <main inert id="altar" aria-label="Tantra Synth — музыкальная мандала" aria-describedby="instructions">
+    <div id="artwork">
+      <img id="mandala" src="./mandala.svg" width="1672" height="941" alt="" draggable="false">
+      <div id="hotspots"></div>
+      <canvas id="resonance" aria-hidden="true"></canvas>
+    </div>
+    <p id="instructions" class="sr-only">Центральная розетка или пробел — запуск и остановка. Большие глаза — голоса. Малые глаза — эффекты. Верхняя розетка или R — новый паттерн. Точки круга и верхние глаза — шаги. Нижние диски — тональность, два жёлтых круга — темп. Стрелки вверх и вниз — фильтр. M — выключить звук. Tab и Enter — управление элементами с клавиатуры.</p>
+    <p id="announcement" class="sr-only" aria-live="polite"></p>
+  </main>
+  <section id="entry-screen" role="dialog" aria-modal="true" aria-label="Enter the mandala"><button id="entry-enter" disabled aria-label="Open the eye" aria-pressed="false"><span class="entry-sky-day" aria-hidden="true"><svg class="entry-rays" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="sunray" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7d4" stop-opacity=".85"/><stop offset="1" stop-color="#fff7d4" stop-opacity="0"/></linearGradient></defs><g fill="url(#sunray)"><path d="M-8 -10 L24 100 L43 100Z"/><path d="M-8 -10 L65 100 L89 100Z"/><path d="M-8 -10 L100 55 L100 78Z"/><path d="M-8 -10 L100 15 L100 29Z"/></g></svg></span><span class="entry-stars" aria-hidden="true"><i style="left:11.61%;top:57.90%;width:1px;opacity:0.52"></i><i style="left:71.56%;top:66.01%;width:2px;opacity:0.41"></i><i style="left:94.11%;top:66.88%;width:1px;opacity:0.54"></i><i style="left:24.98%;top:77.00%;width:1.5px;opacity:0.38"></i><i style="left:70.35%;top:82.69%;width:1.5px;opacity:0.48"></i><i style="left:81.20%;top:34.86%;width:1.5px;opacity:0.83"></i><i style="left:24.50%;top:9.89%;width:1.5px;opacity:0.38"></i><i style="left:11.56%;top:86.70%;width:1.5px;opacity:0.38"></i><i style="left:44.74%;top:8.68%;width:2px;opacity:0.62"></i><i style="left:54.70%;top:86.20%;width:1.5px;opacity:0.47"></i><i style="left:75.82%;top:49.45%;width:2px;opacity:0.39"></i><i style="left:46.08%;top:92.25%;width:1px;opacity:0.39"></i><i style="left:26.43%;top:78.60%;width:2px;opacity:0.48"></i><i style="left:83.71%;top:18.06%;width:1px;opacity:0.56"></i><i style="left:64.49%;top:9.85%;width:1.5px;opacity:0.45"></i><i style="left:72.48%;top:15.83%;width:1.5px;opacity:0.47"></i><i style="left:58.40%;top:77.05%;width:1px;opacity:0.62"></i><i style="left:49.79%;top:18.72%;width:1px;opacity:0.65"></i><i style="left:74.44%;top:91.00%;width:2px;opacity:0.70"></i><i style="left:92.51%;top:55.48%;width:1.5px;opacity:0.36"></i><i style="left:80.34%;top:47.87%;width:2px;opacity:0.61"></i><i style="left:7.73%;top:78.76%;width:1px;opacity:0.60"></i><i style="left:53.00%;top:24.33%;width:1.5px;opacity:0.71"></i><i style="left:73.87%;top:16.63%;width:1.5px;opacity:0.37"></i><i style="left:7.82%;top:59.48%;width:2px;opacity:0.62"></i><i style="left:70.72%;top:81.70%;width:2px;opacity:0.36"></i><i style="left:77.58%;top:52.04%;width:1px;opacity:0.68"></i><i style="left:23.78%;top:82.21%;width:1px;opacity:0.70"></i><i style="left:11.51%;top:74.25%;width:1px;opacity:0.76"></i><i style="left:7.35%;top:14.71%;width:1.5px;opacity:0.84"></i></span><span class="entry-eye-stage"><svg viewBox="202 428 100 64" aria-hidden="true"><defs><clipPath id="aperture"><path id="eye-clip" d="M205.762 460 Q252 468 298.237 460 Q252 468 205.762 460Z"/></clipPath></defs><g class="entry-opened"><path id="eye-white" d="M205.762 460 Q252 468 298.237 460 Q252 468 205.762 460Z" fill="white"/><g clip-path="url(#aperture)"><path xmlns="http://www.w3.org/2000/svg" id="Vector_35" d="M252 477.981C261.931 477.981 269.981 469.931 269.981 460C269.981 450.069 261.931 442.019 252 442.019C242.069 442.019 234.019 450.069 234.019 460C234.019 469.931 242.069 477.981 252 477.981Z" fill="#00CFBF" stroke-width="2.56875" stroke="black" />
+<path xmlns="http://www.w3.org/2000/svg" id="Vector_36" d="M252 469.419C257.202 469.419 261.419 465.202 261.419 460C261.419 454.798 257.202 450.581 252 450.581C246.798 450.581 242.581 454.798 242.581 460C242.581 465.202 246.798 469.419 252 469.419Z" fill="black" />
+<path xmlns="http://www.w3.org/2000/svg" id="Vector_37" d="M252 458.63C253.608 458.63 254.911 457.327 254.911 455.719C254.911 454.111 253.608 452.808 252 452.808C250.392 452.808 249.089 454.111 249.089 455.719C249.089 457.327 250.392 458.63 252 458.63Z" fill="white" />
+</g><path id="eye-outline" d="M205.762 460 Q252 468 298.237 460 Q252 468 205.762 460Z" fill="none" stroke="black" stroke-width="3.425" stroke-linejoin="round"/></g><path class="entry-closed" d="M205.762 460 Q252 480 298.237 460" fill="none" stroke="#f3e0b7" stroke-width="2.8" stroke-linecap="round"/></svg></span><p><span class="entry-moment">It’s <time></time>.</span>Come back to yourself.</p></button></section>
+</body>
+</html>

@@ -1,0 +1,105 @@
+/* Spatial UI. Original artwork and audio controls keep their geometry. */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: linear-gradient(#f40018, #ff5300 52%, #ffed00); }
+#altar { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+#artwork { position: absolute; width: 1672px; height: 941px; transform-origin: 0 0; cursor: crosshair; }
+#mandala { display: block; width: 1672px; height: 941px; pointer-events: none; }
+#sunset-sky { overflow: visible; position: absolute; inset: 0; width: 1672px; height: 941px; pointer-events: none; }
+#mandala { position: relative; }
+#hotspots, #resonance { position: absolute; inset: 0; width: 1672px; height: 941px; }
+#hotspots { pointer-events: none; }
+#resonance { pointer-events: none; }
+.hotspot { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; isolation: isolate; }
+.control-surface { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border-radius: 50%; pointer-events: none; transform: rotate(var(--story-turn, 0deg)) scale(calc(var(--beat-scale, 1) * var(--story-breath, 1) * var(--heart-scale, 1))); transition: transform 180ms ease-out, filter 200ms ease-out; }
+.control-bezel { position: absolute; inset: 7%; pointer-events: none; border-radius: 50%; border: var(--rim) solid #fff7ad99; border-bottom-color: #64277ac2; box-shadow: inset 0 1px 1px #fffbeab3, inset 0 -2px 1px #4e105c55, 0 var(--lift) 2px #55143966; transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out; }
+.hotspot[data-size="large"] .control-bezel { inset: 9%; border-width: 2px; border-top-color: #fffbe8; box-shadow: inset 0 1px 1px #fffbeaa3, inset 0 -2px 2px #23185988, 0 3px 3px #7b11484d; }
+.hotspot[data-size="small"] .control-bezel { inset: 3%; box-shadow: inset 0 1px 0 #fffbeaa0, 0 1px 1px #4d1d6177; }
+.hotspot[data-selected="true"] .control-bezel { border-color: #eaffbf; border-bottom-color: #1f9dc7; box-shadow: inset 0 1px 0 #fff, 0 0 0 1.5px #00d6ffb0, 0 2px 2px #4f176455; }
+.hotspot[data-family="voice"][data-selected="true"] .control-bezel { border-color: #fffad9aa; border-bottom-color: #5363c4; box-shadow: inset 0 1px 0 #fff8, 0 2px 2px #4f176455; }
+.hotspot[aria-pressed="false"] .control-surface { filter: brightness(.58) saturate(.7); }
+.hotspot[data-action="transport"][aria-pressed="false"] .control-surface,
+.hotspot[data-action="octave"][aria-pressed="false"] .control-surface,
+.hotspot[data-action="brightness"][aria-pressed="false"] .control-surface { filter: none; }
+.hotspot[data-action="transport"][data-selected="true"] .control-bezel { border-color: #fff; box-shadow: 0 0 0 2px #00d9ff, inset 0 0 0 1px #ffea00; }
+.hotspot.is-hovered .control-surface, .hotspot:focus-visible .control-surface { transform: translateY(-2px) rotate(var(--story-turn, 0deg)) scale(calc(1.035 * var(--beat-scale, 1) * var(--story-breath, 1) * var(--heart-scale, 1))); filter: brightness(1.1) saturate(1.08); }
+.hotspot.is-hovered .control-bezel, .hotspot:focus-visible .control-bezel { transform: translateY(-2px) scale(1.035); border-color: #fffde9; box-shadow: 0 0 0 2px #fff5, 0 4px 4px #66224755, inset 0 1px 1px #fff; }
+.hotspot.is-pressed .control-surface { transform: translateY(1px) scale(.97); }
+.hotspot.is-pressed .control-bezel { transform: translateY(1px) scale(.97); border-top-color: #6e286f; box-shadow: inset 0 2px 3px #532268aa, 0 0 0 1px #fff4; }
+.hotspot.is-acknowledged .control-bezel { border-color: #fff; box-shadow: 0 0 0 2px #fff7, 0 0 0 4px #00daff66, inset 0 1px 1px #fff; }
+.hotspot:focus-visible { outline: 2px solid #fffde4; outline-offset: 6px; }
+.eye-lid { position: absolute; left: 33%; top: 41%; width: 34%; height: 18%; border-radius: 50%; background: #ffe46e; border-bottom: 2px solid #291452; box-shadow: 0 -1px 0 #fff7; opacity: 0; pointer-events: none; transition: opacity 180ms ease-out; }
+.eye-lid::after { content: ""; position: absolute; left: 4%; right: 4%; top: 44%; height: 2px; background: #291452; border-radius: 50%; }
+.hotspot[aria-pressed="false"] .eye-lid { opacity: 1; }
+.hotspot.is-hovered .eye-lid { transform: translateY(-2px) scale(1.035); }
+.step-control .control-bezel { inset: 10%; border: 1px solid #fffbc9; background: #fff8c3; box-shadow: inset 0 0 0 2px #00bbd9, 0 1px 1px #752a5088; }
+.step-control[id^="control-crown-"] .control-bezel { inset: 3%; background: transparent; box-shadow: inset 0 1px 0 #ffffad, 0 1px 1px #752a5088; }
+.step-control[data-selected="false"] .control-bezel { background: #37497cc9; border-color: #93899c; box-shadow: inset 0 1px 3px #130f4488; }
+.step-control.is-current .control-bezel { border-color: #fff; background: #fff; box-shadow: 0 0 0 2px #00dbf3, 0 0 5px #fff8; }
+.step-control.is-current[data-selected="false"] .control-bezel { background: #46577b; box-shadow: 0 0 0 2px #fff9; }
+.step-control.is-hovered .control-bezel { transform: scale(1.25); }
+.harmony-control { clip-path: inset(42% 0 0 0); }
+.harmony-control .control-bezel { inset: 9%; border-top-color: transparent; box-shadow: none; border-bottom-width: 2px; }
+#altar[data-muted="true"] #control-transport .control-bezel { border-color: #6f537b; background: #2a105644; box-shadow: inset 0 0 0 2px #ffd270; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { .control-surface, .control-bezel, .eye-lid { transition: none; } }
+
+
+/* Petal-only overlay, drawn on demand; centres and hit areas never move. */
+.rosette-petals { inset: -15%; width: 130%; height: 130%; border-radius: 0; }
+
+/* A tactile centre: depth from a shaded rim, no new glow or ornament. */
+#control-transport .control-surface:not(.rosette-petals) { box-shadow: inset 0 1px 1px #fff6, 0 2px 2px #60226840; }
+
+/* One quiet time control, separate from the musical hit zones. */
+/* Night eyes: local gradients, no blur filters, particles or animation loop.
+   Existing centres, petals, hit areas and musical states stay unchanged. */
+#control-earth::before, #control-cosmos::before {
+  content: ""; position: absolute; inset: -35%; z-index: -1;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle closest-side, transparent 44%, #73f5ff40 56%, #8060ff3d 63%, #eb4fbd1c 70%, transparent 75%);
+  opacity: calc(var(--night-eye-glow, 0) * var(--eye-light, 1));
+  transition: opacity 1.4s ease;
+}
+#control-earth::after, #control-cosmos::after {
+  content: ""; position: absolute; inset: -6%; z-index: -1;
+  border-radius: 50%; pointer-events: none;
+  border: 1px solid #b9fcff55;
+  box-shadow: 0 0 12px #66dcff30, inset 0 0 9px #b189ff26;
+  opacity: calc(var(--night-eye-glow, 0) * var(--eye-light, 1));
+  transition: opacity 1.4s ease;
+}
+#control-earth[aria-pressed="false"], #control-cosmos[aria-pressed="false"] { --eye-light: .18; }
+#control-earth.is-hovered, #control-cosmos.is-hovered { --eye-light: 1.15; }
+@media (prefers-reduced-motion:reduce) {
+  #control-earth::before, #control-earth::after, #control-cosmos::before, #control-cosmos::after { transition: none; }
+}
+
+#sky-time { position: fixed; z-index: 10; right: max(22px,env(safe-area-inset-right)); bottom: max(20px,env(safe-area-inset-bottom)); width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #25143ecc; color: #ffe9a0; cursor: pointer; box-shadow: inset 0 1px 0 #fff8, 0 2px 3px #170b3c55; transition: transform .2s,background .2s; }
+#sky-time svg { display: block; width: 100%; height: 100%; }
+.time-rim { fill:none; stroke:currentColor; stroke-width:1; opacity:.75; }
+.time-face { fill:#342863; stroke:#ffce60; stroke-width:1; }
+.time-hand { fill:none; stroke:#fff2b7; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.time-orbit { fill:#f4d157; transform-origin:24px 24px; transform:rotate(var(--time-turn,0deg)); transition:transform .7s ease; }
+.time-orbit circle:first-child { fill:#fffce0; r:3; }
+.time-live { fill:#8de4d2; stroke:#25143e; stroke-width:2; }
+#sky-time:not([data-mode="real"]) .time-live { fill:#ab5bc0; }
+#sky-time:hover { transform:translateY(-2px); background:#382154; }
+#sky-time:active { transform:translateY(1px) scale(.96); }
+#sky-time:focus-visible { outline:2px solid #fff4b8; outline-offset:4px; }
+@media (prefers-reduced-motion:reduce) { #sky-time,.time-orbit { transition:none; } }
+
+/* Two score-length demos; the separate clock always restores real time. */
+#sky-demos { position: fixed; z-index: 10; right: calc(max(22px,env(safe-area-inset-right)) + 60px); bottom: max(20px,env(safe-area-inset-bottom)); display: flex; gap: 10px; }
+.sky-demo { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #25143ecc; color: #ffe9a0; cursor: pointer; box-shadow: inset 0 1px 0 #fff8, 0 2px 3px #170b3c55; transition: transform .2s,background .2s,box-shadow .2s; }
+.sky-demo svg { display: block; width: 100%; height: 100%; }
+#demo-dawn { color: #b9ebff; }
+#demo-sunset { color: #ffcb91; }
+.sky-demo:hover { transform: translateY(-2px); background: #382154; }
+.sky-demo:active { transform: translateY(1px) scale(.96); }
+.sky-demo[aria-pressed="true"] { box-shadow: 0 0 0 1px #ffeca9, inset 0 0 0 3px #8062b777; }
+.sky-demo:focus-visible { outline: 2px solid #fff4b8; outline-offset: 4px; }
+.sky-demo:disabled, #sky-time:disabled { opacity: .6; cursor: wait; }
+body.entry-pending #sky-demos, body.entry-leaving #sky-demos { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .sky-demo { transition: none; } }

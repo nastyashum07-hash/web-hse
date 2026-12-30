@@ -151,10 +151,9 @@
     const p = point(e);
     if (p.x < 0 || p.x > TANTRA.width || p.y < 0 || p.y > TANTRA.height) return;
     const item = ui.hit(p);
-    if (item) { act(item); return; }
-    if (p.x < 40 || p.x > TANTRA.width - 40) { act({ action: 'pitch', value: p.x < 40 ? -1 : 1, ...p }); return; }
-    // Decorative rings also play notes: nothing that looks playable is inert.
-    act({ action: 'pluck', value: clamp(Math.floor(p.x / TANTRA.width * 10), 0, 9), ...p });
+    // Clicks belong to visible controls. Flat ornament and empty sky are not buttons.
+    // Note pads and pitch discs retain their existing musical actions.
+    if (item) act(item);
   });
   altar.addEventListener('wheel', e => { e.preventDefault(); state.filter = clamp(state.filter - e.deltaY * .0005, 0, 1); updateFilter(); ui.afterAction({ action: 'filter', value: -Math.sign(e.deltaY) * .18 }); }, { passive: false });
 

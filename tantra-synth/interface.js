@@ -16,10 +16,21 @@ class InterfaceFeedback {
     this.sorted = [...mapping].sort((a, b) => a.r - b.r);
     for (const item of mapping) {
       const node = nodes.get(item.id);
-      node.dataset.size = item.r >= 90 ? 'large' : item.r >= 25 ? 'medium' : 'small';
+      node.dataset.size = item.r >= 90 ? 'large' : item.r >= 25 ? 'medium' : item.r <= 6 ? 'tiny' : 'small';
       node.dataset.family = this.family(item);
       node.style.setProperty('--rim', item.r >= 25 ? '2px' : '1px');
       node.style.setProperty('--lift', item.r >= 90 ? '2px' : '1px');
+      // Exterior-only contours are traced from the unchanged vector artwork.
+      // The mask leaves every painted petal, ring and iris uncovered.
+      const contourArt = CONTROL_CONTOURS[item.id];
+      let contour = null;
+      if (contourArt) {
+        contour = document.createElement('span');
+        contour.className = 'control-contour';
+        contour.setAttribute('aria-hidden', 'true');
+        contour.style.setProperty('--contour-padding', contourArt.padding + 'px');
+        contour.innerHTML = contourArt.svg;
+      }
       if (item.action === 'step') {
         node.classList.add('step-control');
       } else if (item.id !== 'harmony') {
@@ -29,6 +40,9 @@ class InterfaceFeedback {
         node.append(surface);
         this.surfaces.push({ item, surface });
       }
+      // Above the face's rectangular image crop, below the petal animation.
+      // Otherwise the copied background would hide the scalloped contour.
+      if (contour) node.append(contour);
       if (item.id === 'harmony') node.classList.add('harmony-control');
       // Animate only petals already present in the original drawing.
       // The eye, iris and coloured centre stay fixed.
@@ -72,7 +86,11 @@ class InterfaceFeedback {
   }
 
   hit(point) {
-    return this.sorted.find(h => Math.hypot(point.x - h.x, point.y - h.y) <= h.r) || null;
+    return this.sorted.find(h => {
+      // Match the visible lower portion of the harmony control, not its hidden cap.
+      if (h.id === 'harmony' && point.y < h.y - h.r + h.r * 2 * .42) return false;
+      return Math.hypot(point.x - h.x, point.y - h.y) <= h.r;
+    }) || null;
   }
 
   // Rasterize each small face once from the vector master. Moving a face never
